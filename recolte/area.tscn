@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b6ome1bkygu4f"]
+
+[ext_resource type="Texture2D" uid="uid://jq1e757py5tj" path="res://bqck.jpeg" id="1_fy505"]
+[ext_resource type="PackedScene" uid="uid://lre47nx5u8l3" path="res://area_2d.tscn" id="2_o6stw"]
+[ext_resource type="Script" uid="uid://cpmwas4utgqx3" path="res://area_2d.gd" id="3_ak2r3"]
+
+[node name="Main" type="Node2D" unique_id=884382845]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2117362509]
+position = Vector2(-623.5, -392.99988)
+scale = Vector2(19.80707, 19.362833)
+texture = ExtResource("1_fy505")
+
+[node name="Area2D" parent="." unique_id=1266237382 instance=ExtResource("2_o6stw")]
+script = ExtResource("3_ak2r3")
