@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ckmyu21qtu1k1"]
 
 [ext_resource type="Script" uid="uid://qidlu46drc6v" path="res://character_body_2d.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://b611d050lpmua" path="res://icon.svg" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bifglo6kksecd" path="res://assets/basket.svg" id="2_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6hasj"]
 size = Vector2(128, 128)
@@ -12,7 +12,7 @@ size = Vector2(128, 128)
 script = ExtResource("1_onrkg")
 
 [node name="BasketSprite" type="Sprite2D" parent="Basket" unique_id=937729409]
-texture = ExtResource("2_i3pqv")
+texture = ExtResource("2_onrkg")
 
 [node name="BasketCollisionShape" type="CollisionShape2D" parent="Basket" unique_id=1763287742]
 shape = SubResource("RectangleShape2D_6hasj")
