@@ -8,11 +8,11 @@ size = Vector2(128, 128)
 
 [node name="Node2D" type="Node2D" unique_id=2075793653]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1213840986]
+[node name="Basket" type="CharacterBody2D" parent="." unique_id=1213840986]
 script = ExtResource("1_onrkg")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=937729409]
+[node name="BasketSprite" type="Sprite2D" parent="Basket" unique_id=937729409]
 texture = ExtResource("2_i3pqv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1763287742]
+[node name="BasketCollisionShape" type="CollisionShape2D" parent="Basket" unique_id=1763287742]
 shape = SubResource("RectangleShape2D_6hasj")
