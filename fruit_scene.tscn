@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dq5udmnkpqspq"]
+
+[ext_resource type="PackedScene" uid="uid://b4xotkrr4srsc" path="res://fruit.tscn" id="1_i7rau"]
+
+[node name="FruitScene" type="Node2D" unique_id=1723548825]
+
+[node name="Fruit" parent="." unique_id=175767288 instance=ExtResource("1_i7rau")]

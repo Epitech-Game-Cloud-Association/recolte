@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://ckmyu21qtu1k1"]
 
+[ext_resource type="Script" uid="uid://drsqpvrucwt15" path="res://main.gd" id="1_hqtel"]
 [ext_resource type="Script" uid="uid://qidlu46drc6v" path="res://character_body_2d.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://bifglo6kksecd" path="res://assets/basket.svg" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://dq5udmnkpqspq" path="res://fruit_scene.tscn" id="2_sweqy"]
+[ext_resource type="Texture2D" uid="uid://cr6vyfrs4750i" path="res://assets/background.jpg" id="3_i3pqv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6hasj"]
 size = Vector2(128, 128)
 
-[node name="Node2D" type="Node2D" unique_id=2075793653]
+[node name="Main" type="Node2D" unique_id=2075793653]
+script = ExtResource("1_hqtel")
+FruitScene = ExtResource("2_sweqy")
 
 [node name="Basket" type="CharacterBody2D" parent="." unique_id=1213840986]
 script = ExtResource("1_onrkg")
@@ -16,3 +21,16 @@ texture = ExtResource("2_onrkg")
 
 [node name="BasketCollisionShape" type="CollisionShape2D" parent="Basket" unique_id=1763287742]
 shape = SubResource("RectangleShape2D_6hasj")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=104127614]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1832002048]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = 898.0
+offset_bottom = 1309.0
+texture = ExtResource("3_i3pqv")
+
+[node name="Timer" type="Timer" parent="." unique_id=993478081]
+autostart = true

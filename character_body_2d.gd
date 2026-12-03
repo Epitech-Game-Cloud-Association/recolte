@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
+const SPEED = 400.0
 var sprite_half_size
 
 func _ready() -> void:
@@ -12,8 +12,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	position += dir * SPEED * delta
+	var dir := Input.get_axis("ui_left", "ui_right")
+	position.x += dir * SPEED * delta
 	move_and_slide()
 	
 	var screen_size = get_viewport_rect().size

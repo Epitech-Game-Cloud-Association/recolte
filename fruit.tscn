@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b4xotkrr4srsc"]
+
+[ext_resource type="Script" uid="uid://bwb7ndqilfo01" path="res://fruit.gd" id="1_t45jj"]
+[ext_resource type="Texture2D" uid="uid://82fvgst7lrwh" path="res://assets/apple.svg" id="2_7yftu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6hasj"]
+radius = 25.179358
+
+[node name="Fruit" type="Area2D" unique_id=175767288]
+script = ExtResource("1_t45jj")
+
+[node name="FruitCollisionShape" type="CollisionShape2D" parent="." unique_id=1657267907]
+shape = SubResource("CircleShape2D_6hasj")
+
+[node name="FruitSprite" type="Sprite2D" parent="." unique_id=467918724]
+texture = ExtResource("2_7yftu")
