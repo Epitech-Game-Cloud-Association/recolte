@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ynl6ct8e1k4f"]
+
+[ext_resource type="Texture2D" uid="uid://bc6kqff15smup" path="res://asset/back.webp" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://c1oljeh5fn7xt" path="res://icon.svg" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dror6fxcun8pr" path="res://script/scriptfruit.gd" id="2_r34rm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sww61"]
+
+[node name="Main" type="Node2D" unique_id=1109577704]
+metadata/_edit_horizontal_guides_ = [115.0]
+
+[node name="Back_ground" type="Sprite2D" parent="." unique_id=1589331585]
+position = Vector2(574.5, 331)
+scale = Vector2(1.43375, 1.3866667)
+texture = ExtResource("1_ig7tw")
+
+[node name="Fruit" type="Area2D" parent="." unique_id=708724096]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("2_r34rm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fruit" unique_id=386656994]
+position = Vector2(-2, -21)
+shape = SubResource("CircleShape2D_sww61")
+
+[node name="Sprite2D" type="Sprite2D" parent="Fruit" unique_id=1796266358]
+texture = ExtResource("2_0xm2m")
