@@ -15,5 +15,5 @@ func _process(delta: float) -> void:
 		all_pos(screen.x)
 		
 func all_pos(screen: float) -> void :
-	position.y = 0
-	position.x = randf_range(0, screen)
+	position.y = -randf_range(0, 1000)
+	position.x = randf_range(50, screen)
