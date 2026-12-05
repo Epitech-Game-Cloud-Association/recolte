@@ -34,3 +34,11 @@ texture = ExtResource("3_i3pqv")
 
 [node name="Timer" type="Timer" parent="." unique_id=993478081]
 autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=600568642]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1553456520]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 24
+text = "SCORE: 0"

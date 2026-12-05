@@ -2,10 +2,13 @@ extends Node2D
 
 @export var FruitScene : PackedScene
 var score := 0
+var score_label
 
 func _ready() -> void:
 	print("Main ready")
 	$Timer.timeout.connect(_on_timer_timeout)
+	score_label = $CanvasLayer/ScoreLabel
+	update_score_display()
 	$Timer.start()
 
 func _on_timer_timeout() -> void:
@@ -19,4 +22,7 @@ func _on_timer_timeout() -> void:
 
 func _on_caught() -> void:
 	score += 1
-	print("Score : ", score)
+	update_score_display()
+
+func update_score_display() -> void:
+	score_label.text = "SCORE: " + str(score)
