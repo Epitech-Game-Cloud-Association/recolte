@@ -3,15 +3,40 @@
 [ext_resource type="Texture2D" uid="uid://bc6kqff15smup" path="res://asset/back.webp" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://b1ppe5r64cv6y" path="res://script/main.gd" id="1_r34rm"]
 [ext_resource type="PackedScene" uid="uid://b2k7nqqnbry3j" path="res://Scene/fruit.tscn" id="2_sblpm"]
+[ext_resource type="PackedScene" uid="uid://b4hcf65ho5yvf" path="res://Scene/character_body_2d.tscn" id="4_3amdw"]
+[ext_resource type="Script" uid="uid://blcyxs04rdp7s" path="res://script/character_body_2d.gd" id="5_1xcnr"]
+[ext_resource type="FontFile" uid="uid://e4dhoumbmcsk" path="res://asset/arial.ttf" id="6_1xcnr"]
+[ext_resource type="AudioStream" uid="uid://bwomo770xcl41" path="res://asset/Damiano David - Born With a Broken Heart (Official Video) - DamianoDavidVEVO.mp3" id="7_ow1sv"]
 
-[node name="Main" type="Node2D" unique_id=1109577704]
+[sub_resource type="Theme" id="Theme_sww61"]
+
+[node name="sessions" type="Node2D" unique_id=1109577704]
 script = ExtResource("1_r34rm")
 metadata/_edit_horizontal_guides_ = [115.0]
 
 [node name="Back_ground" type="Sprite2D" parent="." unique_id=1589331585]
-position = Vector2(574.5, 331)
-scale = Vector2(1.43375, 1.3866667)
+position = Vector2(579.25, 329)
+scale = Vector2(1.4443749, 1.4666667)
 texture = ExtResource("1_ig7tw")
 
 [node name="Fruit" parent="." unique_id=1796087908 instance=ExtResource("2_sblpm")]
 position = Vector2(0.99999994, 0)
+
+[node name="Eater" parent="." unique_id=188446135 instance=ExtResource("4_3amdw")]
+position = Vector2(0, 500)
+script = ExtResource("5_1xcnr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=474462566]
+
+[node name="HUDLabel" type="Label" parent="CanvasLayer" unique_id=1251969137]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = SubResource("Theme_sww61")
+theme_override_colors/font_color = Color(0.96048313, 0.21814796, 0, 1)
+theme_override_fonts/font = ExtResource("6_1xcnr")
+theme_override_font_sizes/font_size = 50
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1086509522]
+stream = ExtResource("7_ow1sv")
+autoplay = true
+parameters/looping = true

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bwomo770xcl41"
+path="res://.godot/imported/Damiano David - Born With a Broken Heart (Official Video) - DamianoDavidVEVO.mp3-48ee400a75cdfaaae9ee988daf58c048.mp3str"
+
+[deps]
+
+source_file="res://asset/Damiano David - Born With a Broken Heart (Official Video) - DamianoDavidVEVO.mp3"
+dest_files=["res://.godot/imported/Damiano David - Born With a Broken Heart (Official Video) - DamianoDavidVEVO.mp3-48ee400a75cdfaaae9ee988daf58c048.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
