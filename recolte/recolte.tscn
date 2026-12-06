@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://ulb84ae7pcch"]
+
+[sub_resource type="GDScript" id="GDScript_xtenl"]
+resource_name = "Main.gd"
+script/source = "extends Node2D
+
+@export var fruit_scene: PackedScene  # Glisse ta scène Fruit ici
+@onready var timer: Timer = $FruitSpawner/Timer
+
+func _ready() -> void:
+	timer.timeout.connect(spawn_fruit)
+	timer.start()
+
+func spawn_fruit() -> void:
+	var fruit = fruit_scene.instantiate()
+	var screen_width = get_viewport_rect().size.x
+	
+	# Position X aléatoire
+	fruit.position = Vector2(randf_range(30, screen_width - 30), -30)
+	
+	add_child(fruit)
+	
+	# Varier un peu la vitesse de chute
+	fruit.fall_speed = randf_range(180, 280)
+"
+
+[sub_resource type="GDScript" id="GDScript_pjlac"]
+resource_name = "Player.gd"
+script/source = "extends CharacterBody2D
+
+@export var speed: float = 400.0
+
+func _physics_process(delta: float) -> void:
+	var direction = Input.get_axis(\"ui_left\", \"ui_right\")
+	velocity.x = direction * speed
+	velocity.y = 0
+	move_and_slide()
+	
+	# Empêcher de sortir de l'écran
+	var screen_size = get_viewport_rect().size
+	position.x = clamp(position.x, 40, screen_size.x - 40)
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xtenl"]
+size = Vector2(80, 40)
+
+[node name="Node2D" type="Node2D" unique_id=485526733]
+script = SubResource("GDScript_xtenl")
+
+[node name="CharacterBody(box)2D" type="CharacterBody2D" parent="." unique_id=949421121]
+position = Vector2(0, 500)
+script = SubResource("GDScript_pjlac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody(box)2D" unique_id=248895869]
+shape = SubResource("RectangleShape2D_xtenl")
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody(box)2D" unique_id=1552795465]
+offset_left = -40.0
+offset_top = -21.0
+offset_right = 40.0
+offset_bottom = 19.0
+
+[node name="Node2D(fruit spawner)" type="Node2D" parent="." unique_id=1447683048]
+
+[node name="Timer" type="Timer" parent="Node2D(fruit spawner)" unique_id=217137459]
+autostart = true

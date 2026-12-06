@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bcilydtstohm7"]
+
+[sub_resource type="GDScript" id="GDScript_mt6nn"]
+resource_name = "Fruit.gd"
+script/source = "extends Area2D
+
+@export var fall_speed: float = 200.0
+
+func _ready() -> void:
+	# Couleur aléatoire pour varier
+	modulate = Color(randf(), randf(), randf())
+
+func _process(delta: float) -> void:
+	position.y += fall_speed * delta
+	
+	# Supprimer s'il sort de l'écran en bas
+	if position.y > get_viewport_rect().size.y + 50:
+		queue_free()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xtenl"]
+radius = 20.0
+
+[node name="Node2D" type="Node2D" unique_id=2095727698]
+
+[node name="Area2D(fruit)" type="Area2D" parent="." unique_id=1007487966]
+script = SubResource("GDScript_mt6nn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=254897022]
+shape = SubResource("CircleShape2D_xtenl")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=47237529]
