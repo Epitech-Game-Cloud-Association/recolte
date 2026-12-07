@@ -2,20 +2,209 @@
 
 [ext_resource type="Texture2D" uid="uid://blcw1vw2ployv" path="res://assets/—Pngtree—cartoon hand drawn bamboo basket_5754683.png" id="1_6e84v"]
 [ext_resource type="Script" uid="uid://ccmoyft0uyjhb" path="res://scripts/player.gd" id="2_4dvvg"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="3_main"]
+[ext_resource type="Texture2D" path="res://assets/heart.svg" id="4_heart"]
+[ext_resource type="AudioStream" path="res://assets/sounds/catch.wav" id="5_catch"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bonus.wav" id="6_bonus"]
+[ext_resource type="AudioStream" path="res://assets/sounds/life.wav" id="7_life"]
+[ext_resource type="AudioStream" path="res://assets/sounds/miss.wav" id="8_miss"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bomb.wav" id="9_bomb"]
+[ext_resource type="AudioStream" path="res://assets/sounds/gameover.wav" id="10_over"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ng3u"]
 size = Vector2(150, 73)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_catch"]
+size = Vector2(120, 20)
+
+[sub_resource type="Gradient" id="Gradient_sky"]
+colors = PackedColorArray(0.33, 0.63, 0.92, 1, 0.82, 0.94, 0.99, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
+gradient = SubResource("Gradient_sky")
+fill_to = Vector2(0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1331929415]
+process_mode = 3
+script = ExtResource("3_main")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Sky" type="TextureRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sky")
+
+[node name="Ground" type="ColorRect" parent="Background"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.36, 0.66, 0.29, 1)
+
+[node name="GroundTop" type="ColorRect" parent="Background"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+offset_bottom = -68.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.5, 0.78, 0.36, 1)
+
+[node name="Items" type="Node2D" parent="."]
+process_mode = 1
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1146199510]
+process_mode = 1
+position = Vector2(576, 523)
 script = ExtResource("2_4dvvg")
 
 [node name="Visual" type="Sprite2D" parent="Player" unique_id=2078048824]
-position = Vector2(537.75006, 280.25)
 scale = Vector2(0.16541658, 0.17291664)
 texture = ExtResource("1_6e84v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=403814555]
-position = Vector2(539, 306.5)
+position = Vector2(1, 26)
 shape = SubResource("RectangleShape2D_8ng3u")
+
+[node name="CatchZone" type="Area2D" parent="Player"]
+position = Vector2(0, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/CatchZone"]
+shape = SubResource("RectangleShape2D_catch")
+
+[node name="Effects" type="Node2D" parent="."]
+process_mode = 1
+
+[node name="SpawnTimer" type="Timer" parent="."]
+process_mode = 1
+one_shot = true
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Catch" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("5_catch")
+
+[node name="Bonus" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("6_bonus")
+
+[node name="Life" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("7_life")
+
+[node name="Miss" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("8_miss")
+
+[node name="Bomb" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("9_bomb")
+
+[node name="GameOver" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("10_over")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 400.0
+offset_bottom = 60.0
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.15, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 34
+text = "Score : 0"
+
+[node name="BestLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 58.0
+offset_right = 400.0
+offset_bottom = 90.0
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.15, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Record : 0"
+
+[node name="Lives" type="HBoxContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="Heart1" type="TextureRect" parent="HUD/Lives"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="HUD/Lives"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="HUD/Lives"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("4_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Overlay" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.08, 0.16, 0.6)
+
+[node name="Center" type="CenterContainer" parent="HUD/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="HUD/Overlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="HUD/Overlay/Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.15, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "Catch !"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/Overlay/Center/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Attrape les fruits, évite les bombes."
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="HUD/Overlay/Center/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 1, 0.9)
+theme_override_font_sizes/font_size = 22
+text = "Entrée ou Espace pour jouer"
+horizontal_alignment = 1
