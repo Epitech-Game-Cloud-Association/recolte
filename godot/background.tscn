@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bbpsr7j63rnka"]
+
+[ext_resource type="Texture2D" uid="uid://b5f1pk62hwwjh" path="res://assets/background/Pixel_art_game_background_e328a543_2K.jpg" id="1_oabld"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1fy11"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h5no3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2okwg"]
+
+[node name="Background" type="TextureRect" unique_id=687676757]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_oabld")
+expand_mode = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=625815777]
+
+[node name="groundCollision" type="CollisionShape2D" parent="StaticBody2D" unique_id=1811113364]
+position = Vector2(309, 878)
+shape = SubResource("WorldBoundaryShape2D_1fy11")
+
+[node name="leftsideCollision" type="CollisionShape2D" parent="StaticBody2D" unique_id=1739723601]
+position = Vector2(2, 817)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_h5no3")
+
+[node name="rightsideCollision" type="CollisionShape2D" parent="StaticBody2D" unique_id=1137568180]
+position = Vector2(598, 792)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_2okwg")

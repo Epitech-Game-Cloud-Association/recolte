@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dcwulj4vqgya1"]
+
+[ext_resource type="PackedScene" uid="uid://bbpsr7j63rnka" path="res://background.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://ba7it10wbup43" path="res://player.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node" unique_id=2013577834]
+
+[node name="Background" parent="." unique_id=687676757 instance=ExtResource("1_0xm2m")]
+
+[node name="Player" parent="." unique_id=738571309 instance=ExtResource("1_ig7tw")]
+position = Vector2(313, 891)
+scale = Vector2(0.35, 0.35)
